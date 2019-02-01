@@ -25,10 +25,10 @@ To add a worker to this swarm, run the following command:
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 ```
 
-## 2. Deploy our first stack
-Now we have a docker swarm environment up and running we can start using msplat to deploy our first stack.
+## 2. Create our environment
+Now we have a docker swarm environment up and running we need to configure a new msplat environment.
 
-A stack contains a list of projects, that are defined in your msplat config.yml file.
+An environment contains a collection of stacks, which themselves contains a list of projects, that are defined in your msplat config.yml file.
 
 ### 2a. Create a config.yml file
 Let's create a very small msplat config file that contains a gateway and auth stack.
@@ -75,3 +75,56 @@ export MSPLAT_CONFIG=~/Documents/example/config.yml
 ```
 
 > **Note**: You will need to run the above command for every shell you open. You could add this to your `.bashrc` file to do this automatically.
+
+## 3. Deploy our environment
+Now our environment has been configured let's bring up all our stacks
+
+### 3a. Clone the projects
+In our configuration file we have specified our projects as git repositories. This means we need to have those repositories cloned locally before we can run them.
+
+The msplat cli can do this for you.
+
+```bash
+mtk project clone
+``` 
+
+This will run through each of the projects listed in your `config.yml` file, and clone them into a `stacks` folder. The default location for `stacks` is in the same directory as your `config.yml`. So in our case it would be `~/Documents/example/stacks`.
+
+You can change this location by specifying a path in the `config.yml` file as such:
+
+```yaml
+paths:
+  stacks: changed_stacks_path
+```
+
+### 3b. Build the images
+We now need to build docker images from the cloned git repositories.
+
+```bash
+mtk project build
+``` 
+
+This will run through each of the projects listed in your `config.yml` file and run `docker build`.
+
+### 3c. Deploy the stacks
+We are now ready to launch our environment's stacks.
+
+```bash
+mtk stack up
+```
+
+This will run through each stack's `configuration` project, and look for a `docker-compose.yml` file. By default it will look at `configuration/default/docker-compose.yml`. You can change this by specifying an environment in your `config.yml` file, either globally or for individual projects. For example:
+
+```yaml
+# ~/Documents/example/config.yml
+name: Example Configuration
+environment: production # This is the default configuration environment to use
+stacks:
+  gateway:
+    configuration:
+      url: git@github.com:msplat/gateway-configuration.git
+      environment: development # This overrides the default configuration environment
+
+    api:
+      url: git@github.com:msplat/gateway-api.git
+```
