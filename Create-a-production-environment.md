@@ -59,6 +59,7 @@ Now we have a docker swarm environment up and running we need to configure a new
 As we have created two new digitalocean machines, you'll now need to install the msplat cli on at least one of the master nodes. You can run the following on any nodes you want:
 
 ```bash
+cd /tmp
 docker-machine ssh example-1
 wget https://github.com/msplat/msplat-cli/releases/latest/msplat-cli-binary-linux-x64.tar.gz
 tar -xcvf msplat-cli-binary-linux-x64.tar.gz
