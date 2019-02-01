@@ -28,4 +28,50 @@ To add a manager to this swarm, run 'docker swarm join-token manager' and follow
 ## 2. Deploy our first stack
 Now we have a docker swarm environment up and running we can start using msplat to deploy our first stack.
 
-A stack contains a list of projects, that are defined in your mtk config.yml file.
+A stack contains a list of projects, that are defined in your msplat config.yml file.
+
+### 2a. Create a config.yml file
+Let's create a very small msplat config file that contains a gateway and auth stack.
+
+Open your favourite text editor and create the file below.
+
+> **Note**: You can see an explanation of each of the projects by visiting their individual github pages
+
+```yaml
+# ~/Documents/example/config.yml
+name: Example Configuration
+stacks:
+  gateway:
+    configuration:
+      url: git@github.com:msplat/gateway-configuration.git
+
+    api:
+      url: git@github.com:msplat/gateway-api.git
+
+    docker-spy:
+      url: git@github.com:msplat/gateway-docker-spy.git
+
+    proxy:
+      url: git@github.com:msplat/gateway-proxy.git
+
+  auth:
+    configuration:
+      url: git@github.com:msplat/auth-configuration.git
+
+    api:
+      url: git@github.com:msplat/auth-api.git
+
+    ui:
+      url: git@github.com:msplat/auth-ui.git
+```
+
+### 2b. Configure msplat cli
+Before we use the msplat cli we must tell it what config.yml file to use.
+
+If you have a lot of different environments then you can add the flag `--config ~/Documents/example/config.yml` to each mtk command you run. But in this example we only have the one environment so will set an environment variable to save us adding `--config` every time`.
+
+```bash
+export MSPLAT_CONFIG=~/Documents/example/config.yml
+```
+
+> **Note**: You will need to run the above command for every shell you open. You could add this to your `.bashrc` file to do this automatically.
