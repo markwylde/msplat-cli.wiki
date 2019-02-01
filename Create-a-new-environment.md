@@ -25,7 +25,7 @@ To add a worker to this swarm, run the following command:
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 ```
 
-## 2. Create our environment
+## 2. Create your environment
 Now we have a docker swarm environment up and running we need to configure a new msplat environment.
 
 An environment contains a collection of stacks, which themselves contains a list of projects, that are defined in your msplat config.yml file.
@@ -76,11 +76,11 @@ export MSPLAT_CONFIG=~/Documents/example/config.yml
 
 > **Note**: You will need to run the above command for every shell you open. You could add this to your `.bashrc` file to do this automatically.
 
-## 3. Deploy our environment
-Now our environment has been configured let's bring up all our stacks
+## 3. Deploy your environment
+Now your environment has been configured let's bring up all the stacks
 
 ### 3a. Clone the projects
-In our configuration file we have specified our projects as git repositories. This means we need to have those repositories cloned locally before we can run them.
+In your configuration file we have specified the projects as git repositories. This means we need to have those repositories cloned locally before we can run them.
 
 The msplat cli can do this for you.
 
@@ -88,7 +88,7 @@ The msplat cli can do this for you.
 mtk project clone
 ``` 
 
-This will run through each of the projects listed in your `config.yml` file, and clone them into a `stacks` folder. The default location for `stacks` is in the same directory as your `config.yml`. So in our case it would be `~/Documents/example/stacks`.
+This will run through each of the projects listed in your `config.yml` file, and clone them into a `stacks` folder. The default location for `stacks` is in the same directory as your `config.yml`. So in this tutorial's case it would be `~/Documents/example/stacks`.
 
 You can change this location by specifying a path in the `config.yml` file as such:
 
@@ -107,7 +107,7 @@ mtk project build
 This will run through each of the projects listed in your `config.yml` file and run `docker build`.
 
 ### 3c. Deploy the stacks
-We are now ready to launch our environment's stacks.
+We are now ready to launch your environment's stacks.
 
 ```bash
 mtk stack up
@@ -130,9 +130,9 @@ stacks:
 ```
 
 ### 3d. Playtime
-Now our environment is up and running we should have an authentication stack accessible through our gateway stack.
+Now your environment is up and running we should have an authentication stack accessible through the gateway stack.
 
-Let's find our platforms URL by running the command below.
+Let's find your platforms URL by running the command below.
 ```bash
 echo "http://`docker-machine ip bumbana`/"
 ```
