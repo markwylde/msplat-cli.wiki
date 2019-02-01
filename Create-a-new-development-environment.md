@@ -134,7 +134,7 @@ Now your environment is up and running we should have an authentication stack ac
 
 Let's find your platforms URL by running the command below.
 ```bash
-echo "http://`docker-machine ip bumbana`/"
+echo "http://`docker-machine ip development`/"
 ```
 
 Open that in your web browser and you should see the homepage for `auth-ui`.
