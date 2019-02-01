@@ -128,3 +128,13 @@ stacks:
     api:
       url: git@github.com:msplat/gateway-api.git
 ```
+
+### 3d. Playtime
+Now our environment is up and running we should have an authentication stack accessible through our gateway stack.
+
+Let's find our platforms URL by running the command below.
+```bash
+echo "http://`docker-machine ip bumbana`/"
+```
+
+Open that in your web browser and you should see the homepage for `auth-ui`.
