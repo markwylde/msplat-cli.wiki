@@ -31,25 +31,23 @@ Now we have a docker swarm environment up and running we need to configure a new
 An environment contains a collection of stacks, which themselves contains a list of projects, that are defined in your msplat config.yml file.
 
 ### 2a. Create a config.yml file
-Let's create a very small msplat config file that contains a gateway and auth stack.
+Let's create a new project directory and add a very small msplat config file that contains a gateway and auth stack.
 
-Open your favourite text editor and create the file below.
+Create a folder somewhere on your machine. Then open your favourite text editor and create the file below. For example, you could use `~/Documents/example/config.yml`.
 
 > **Note**: You can see an explanation of each of the projects by visiting their individual github pages
 
 ```yaml
-# ~/Documents/example/config.yml
 name: Example Configuration
 stacks:
   gateway:
     configuration:
       url: git@github.com:msplat/gateway-configuration.git
-
     api:
       url: git@github.com:msplat/gateway-api.git
 
     docker-spy:
-      url: git@github.com:msplat/gateway-docker-spy.git
+      url: git@github.com:msplat/docker-spy.git
 
     proxy:
       url: git@github.com:msplat/gateway-proxy.git
@@ -57,6 +55,8 @@ stacks:
   auth:
     configuration:
       url: git@github.com:msplat/auth-configuration.git
+      variables:
+        domain: sso.msplat.test
 
     api:
       url: git@github.com:msplat/auth-api.git
