@@ -85,7 +85,7 @@ In your configuration file we have specified the projects as git repositories. T
 The msplat cli can do this for you.
 
 ```bash
-mtk project clone
+mtk projects clone
 ``` 
 
 This will run through each of the projects listed in your `config.yml` file, and clone them into a `stacks` folder. The default location for `stacks` is in the same directory as your `config.yml`. So in this tutorial's case it would be `~/Documents/example/stacks`.
@@ -101,7 +101,7 @@ paths:
 We now need to build docker images from the cloned git repositories.
 
 ```bash
-mtk project build
+mtk projects build
 ``` 
 
 This will run through each of the projects listed in your `config.yml` file and run `docker build`.
@@ -110,7 +110,7 @@ This will run through each of the projects listed in your `config.yml` file and 
 We are now ready to launch your environment's stacks.
 
 ```bash
-mtk stack up
+mtk stacks up
 ```
 
 This will run through each stack's `configuration` project, and look for a `docker-compose.yml` file. By default it will look at `configuration/default/docker-compose.yml`. You can change this by specifying an environment in your `config.yml` file, either globally or for individual projects. For example:
