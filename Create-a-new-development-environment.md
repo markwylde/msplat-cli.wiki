@@ -66,9 +66,9 @@ stacks:
 ```
 
 ### 2b. Configure msplat cli
-Before we use the msplat cli we must tell it what config.yml file to use.
+Before we use the msplat cli we must tell it what `config.yml` file to use.
 
-If you have a lot of different environments then you can add the flag `--config ~/Documents/example/config.yml` to each mtk command you run. But in this example we only have the one environment so will set an environment variable to save us adding `--config` every time`.
+If you have a lot of different environments then you can add the flag `--config ~/Documents/example/config.yml` to each mtk command you run. But in this example we only have the one environment so we will set an environment variable to save us adding `--config` every time`.
 
 ```bash
 export MSPLAT_CONFIG=~/Documents/example/config.yml
