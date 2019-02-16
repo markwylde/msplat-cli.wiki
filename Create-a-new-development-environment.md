@@ -132,9 +132,18 @@ stacks:
 ### 3d. Playtime
 Now your environment is up and running we should have an authentication stack accessible through the gateway stack.
 
-Let's find your platforms URL by running the command below.
+Get the IP address of your docker-machine:
 ```bash
-echo "http://`docker-machine ip development`/"
+echo `docker-machine ip example`
 ```
 
-Open that in your web browser and you should see the homepage for `auth-ui`.
+Add a record to your hosts file (Probably `/etc/hosts`). For example if your docker-machine is on `192.168.0.100` then you should add the line below:
+```
+192.168.0.100   sso.msplat.test
+```
+
+Open the following link in your web browser and you should see the homepage for `auth-ui`.
+
+```
+http://sso.msplat.test
+```
