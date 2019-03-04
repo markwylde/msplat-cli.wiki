@@ -43,6 +43,7 @@ stacks:
   gateway:
     configuration:
       url: git@github.com:msplat/gateway-configuration.git
+
     api:
       url: git@github.com:msplat/gateway-api.git
 
