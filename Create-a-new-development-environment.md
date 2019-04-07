@@ -42,7 +42,10 @@ name: Example Configuration
 stacks:
   gateway:
     configuration:
+      compose: true
       url: git@github.com:msplat/gateway-configuration.git
+      variables:
+        auth_url: http://sso.msplat.test
 
     api:
       url: git@github.com:msplat/gateway-api.git
@@ -55,6 +58,7 @@ stacks:
 
   auth:
     configuration:
+      compose: true
       url: git@github.com:msplat/auth-configuration.git
       variables:
         domain: sso.msplat.test
