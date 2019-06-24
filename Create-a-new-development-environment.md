@@ -50,9 +50,6 @@ stacks:
     api:
       url: git@github.com:msplat/gateway-api.git
 
-    docker-spy:
-      url: git@github.com:msplat/docker-spy.git
-
     proxy:
       url: git@github.com:msplat/gateway-proxy.git
 
@@ -60,14 +57,17 @@ stacks:
     configuration:
       compose: true
       url: git@github.com:msplat/auth-configuration.git
-      variables:
-        domain: sso.msplat.test
 
     api:
       url: git@github.com:msplat/auth-api.git
 
     ui:
       url: git@github.com:msplat/auth-ui.git
+
+  platform:
+    configuration:
+      compose: true
+      url: git@github.com:msplat/platform-configuration.git
 ```
 
 ### 2b. Configure msplat cli
