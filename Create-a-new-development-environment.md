@@ -43,31 +43,33 @@ stacks:
   gateway:
     configuration:
       compose: true
-      url: https://github.com/msplat/gateway-configuration.git
+      url: git@github.com:msplat/gateway-configuration.git
       variables:
         auth_url: http://sso.msplat.test
 
     api:
-      url: https://github.com/msplat/gateway-api.git
+      url: git@github.com:msplat/gateway-api.git
 
     proxy:
-      url: https://github.com/msplat/gateway-proxy.git
+      url: git@github.com:msplat/gateway-proxy.git
 
   auth:
     configuration:
       compose: true
-      url: https://github.com/msplat/auth-configuration.git
+      url: git@github.com:msplat/auth-configuration.git
+      variables:
+        domain: sso.msplat.test
 
     api:
-      url: https://github.com/msplat/auth-api.git
+      url: git@github.com:msplat/auth-api.git
 
     ui:
-      url: https://github.com/msplat/auth-ui.git
+      url: git@github.com:msplat/auth-ui.git
 
   platform:
     configuration:
       compose: true
-      url: https://github.com/msplat/platform-configuration.git
+      url: git@github.com:msplat/platform-configuration.git
 ```
 
 ### 2b. Configure msplat cli
